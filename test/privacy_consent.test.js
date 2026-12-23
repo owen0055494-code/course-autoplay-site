@@ -25,7 +25,7 @@ check('隱私權頁 8 段各有標題 id（pi-collector…pi-refusal）', () => 
   const h = exists(PRIVACY) ? read(PRIVACY) : '';
   for (const id of ['pi-collector', 'pi-purpose', 'pi-category', 'pi-period', 'pi-region', 'pi-recipient', 'pi-method', 'pi-rights', 'pi-refusal']) assert(h.includes('id="' + id + '"'), id);
 });
-check('隱私權頁有聯絡方式佔位文字', () => assert(exists(PRIVACY) && read(PRIVACY).includes('（聯絡信箱待補）')));
+check('隱私權頁有聯絡信箱連結且已無佔位文字', () => { const h = exists(PRIVACY) ? read(PRIVACY) : ''; assert(h.includes('mailto:contact@linowen.com') && h.includes('contact@linowen.com</a>')); assert(!h.includes('聯絡信箱待補')); });
 
 // ── 2. 每個 html ──
 check('至少找到 2 個 html', () => assert(htmlFiles.length >= 2, String(htmlFiles)));
