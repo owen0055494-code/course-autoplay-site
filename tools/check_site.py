@@ -1,6 +1,6 @@
 """可重跑的網站檢查。只用標準函式庫 + Playwright。
 用法：C:/Users/User/.venvs/webapp-testing/Scripts/python.exe tools/check_site.py [--port 8765]
-檢查：無外部請求、console 無 CSP 錯誤、HTML 無 <script>、列出所有連結、文字對比、
+檢查：無外部請求、console 無 CSP 錯誤、HTML 只有同源 /consent.js、列出所有連結、文字對比、
       390px 無橫向捲軸、觸控目標 >= 44px，並截 1280x800 與 390x844、亮暗各一張整頁圖到 tmp_shots/。
 結束碼 0 = 全過；1 = 有失敗。伺服器只綁 127.0.0.1，不連外網。"""
 import argparse, functools, http.server, re, sys, threading
@@ -11,7 +11,7 @@ from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parent.parent
 SHOTS = ROOT / "tmp_shots"
-PAGES = ["index.html", "404.html"]
+PAGES = ["index.html", "404.html", "privacy.html"]
 fails = []
 
 def check(ok, msg):
@@ -21,10 +21,12 @@ def check(ok, msg):
 
 class Links(HTMLParser):
     def __init__(self):
-        super().__init__(); self.scripts = 0; self.links = []; self.inline_style = 0; self.ext_attrs = []
+        super().__init__(); self.scripts = 0; self.consent_scripts = 0; self.links = []; self.inline_style = 0; self.ext_attrs = []
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
-        if tag == "script": self.scripts += 1
+        if tag == "script":
+            if a.get("src") == "/consent.js": self.consent_scripts += 1
+            else: self.scripts += 1
         if "style" in a: self.inline_style += 1
         if tag == "a": self.links.append((a.get("href"), a.get("target"), a.get("rel")))
         for k in ("src", "href"):
@@ -132,7 +134,7 @@ def main():
     for name in PAGES:
         html = (ROOT / name).read_text(encoding="utf-8")
         p = Links(); p.feed(html)
-        check(p.scripts == 0, f"{name}: 無 <script>（{p.scripts}）")
+        check(p.scripts == 0 and p.consent_scripts == 1, f"{name}: 只有一個同源 /consent.js，無其他 <script>（其他 {p.scripts}、consent {p.consent_scripts}）")
         check(p.inline_style == 0, f"{name}: 無 inline style 屬性（{p.inline_style}）")
         check(not p.ext_attrs, f"{name}: 無外部資源屬性 {p.ext_attrs}")
         check("Content-Security-Policy" in html, f"{name}: 有 CSP meta")

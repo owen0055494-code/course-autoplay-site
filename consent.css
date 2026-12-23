@@ -1,0 +1,13 @@
+/* Cookie 同意橫幅：固定在頁面底部，不是彈出視窗或覆蓋層；兩顆按鈕大小、顏色完全相同。 */
+.consent-bar{position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--card,#fff);color:var(--fg,#1d2433);border-top:1px solid var(--line,#d9dbe0);box-shadow:0 -4px 16px rgba(0,0,0,.08);font-size:.9rem;line-height:1.6}
+.consent-bar[hidden]{display:none}
+.consent-in{max-width:68rem;margin:0 auto;padding:.75rem 1rem;display:flex;flex-wrap:wrap;gap:.75rem 1.5rem;align-items:center;justify-content:space-between}
+.consent-text{margin:0;flex:1 1 20rem;max-width:none}
+.consent-text a{color:var(--accent-strong,var(--accent,#1f4e8c))}
+.consent-btns{display:flex;gap:.75rem;flex:none}
+.consent-btn{min-width:7.5rem;min-height:44px;padding:.5rem 1rem;font:inherit;font-weight:600;color:var(--fg,#1d2433);background:var(--card,#fff);border:2px solid var(--fg,#1d2433);border-radius:999px;cursor:pointer}
+.consent-btn:hover{background:var(--line,#d9dbe0)}
+.consent-btn:focus-visible{outline:3px solid var(--accent-strong,var(--accent,#1f4e8c));outline-offset:2px}
+.link-btn{font:inherit;color:var(--accent-strong,var(--accent,#1f4e8c));background:none;border:0;padding:0;text-decoration:underline;cursor:pointer}
+@media (max-width:480px){.consent-btns{width:100%}.consent-btn{flex:1}}
+body:has(.consent-bar:not([hidden])){padding-bottom:7rem}
