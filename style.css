@@ -240,3 +240,10 @@ main { overflow-x: clip; }
 
 /* 404 */
 .page-404 { padding-block: 4rem; }
+
+/* 隱私權頁與 Cookie 設定按鈕 */
+.prose { padding-block: 2rem; }
+.prose h2 { font-size: 1.25rem; margin: 2rem 0 0.5rem; }
+.prose table { border-collapse: collapse; width: 100%; font-size: 0.9375rem; margin: 0.5rem 0 1rem; }
+.prose th, .prose td { border: 1px solid var(--line); padding: 0.5rem; text-align: left; vertical-align: top; }
+.site-footer .link-btn { min-height: var(--target); }
