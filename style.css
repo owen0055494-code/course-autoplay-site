@@ -131,7 +131,7 @@ section .notice { margin-top: 1rem; }
   .cards-can .b-tall p { font-size: 1rem; color: var(--fg); }
 }
 .cards-sites { grid-template-columns: 1fr; }
-@media (min-width: 768px) { .cards-sites { grid-template-columns: 1fr 1fr 1fr; } }
+@media (min-width: 768px) { .cards-sites { grid-template-columns: 1fr 1fr; } }
 .cards-privacy .card { border-top: 6px solid var(--accent); }
 .cards-privacy li:nth-child(2) .card { border-top-color: var(--accent-2); }
 
@@ -158,6 +158,10 @@ section .notice { margin-top: 1rem; }
 /* 購買區：單一價格卡 */
 .buy-grid { display: grid; gap: 2rem; align-items: start; }
 @media (min-width: 900px) { .buy-grid { grid-template-columns: 19rem minmax(0, 1fr); } }
+.refund-grid { display: grid; grid-template-columns: 1fr; gap: 1rem; align-items: start; margin-top: 1.5rem; }
+@media (min-width: 768px) { .refund-grid { grid-template-columns: 2fr 1fr; gap: 1.5rem; } }
+.refund-grid .note:first-child { margin-top: 0; }
+section .refund-grid .notice { margin-top: 0; }
 .price-card { padding: 2rem 1.5rem; border-radius: var(--radius); background: var(--card); box-shadow: var(--shadow); border-top: 6px solid var(--accent); }
 .price-card .price-label { margin: 0 0 0.25rem; color: var(--muted); font-size: 0.875rem; }
 .price { margin: 0; font-size: 2.75rem; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.3; color: var(--accent-strong); }
