@@ -6,7 +6,20 @@
 - 擴充功能本身的原始碼在另一個私人 repo，這裡只放公開頁面。
 - 內容取自擴充功能 README 的事實；改功能說明時兩邊一起改。
 
+## 本機腳本啟動瀏覽器
+
+一律走 `tools/browser_profile.py`，不直接呼叫 Playwright 的 `launch`。Windows 上 Chromium 每次用全新設定檔啟動會記一筆登入失敗（事件 4625），10 分鐘內 10 筆會鎖住帳號。
+
+- 設定檔固定在 `~/.claude/ceo/chromium-profile/course-autoplay-site-<腳本名>`。
+- 啟動前查最近 10 分鐘的 4625 筆數，超過 3 筆就不啟動；讀不到安全性記錄時印警告後照常啟動。
+- 守門測試：`node test/browser_profile.test.js`。
+
 ## 更新歷史
+
+### 2026-12-27 瀏覽器固定設定檔（本批）
+
+- 做了什麼：新增 `tools/browser_profile.py`，`tools/check_site.py` 改走固定設定檔；新增守門測試 `test/browser_profile.test.js`（先紅後綠）。
+- 尚未做：未實際開瀏覽器跑 `tools/check_site.py`。
 
 ### 2026-12-27 換電腦說明（併回：c70b832）
 
