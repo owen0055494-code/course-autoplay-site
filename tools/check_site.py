@@ -8,6 +8,8 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlparse
 from playwright.sync_api import sync_playwright
+sys.path.insert(0, str(Path(__file__).resolve().parent))  # python -I 不會自動加入腳本所在資料夾
+from browser_profile import launch_fixed
 
 ROOT = Path(__file__).resolve().parent.parent
 SHOTS = ROOT / "tmp_shots"
@@ -115,7 +117,9 @@ def check_motion(br, base):
 
 def launch(pw):
     try:
-        return pw.chromium.launch()
+        return launch_fixed(pw, "check_site")
+    except RuntimeError:
+        raise  # 登入失敗次數超過上限，不改用備用瀏覽器重試
     except Exception:
         # 本機瀏覽器版本與 Playwright 預期不同時，改用已裝的最新 chromium
         import glob, os
@@ -125,7 +129,7 @@ def launch(pw):
         if not cands:
             raise
         print("  使用備用瀏覽器：", cands[-1])
-        return pw.chromium.launch(executable_path=cands[-1])
+        return launch_fixed(pw, "check_site", executable_path=cands[-1])
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--port", type=int, default=8765); args = ap.parse_args()
