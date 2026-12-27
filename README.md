@@ -16,7 +16,7 @@
 
 ## 更新歷史
 
-### 2026-12-27 瀏覽器固定設定檔（本批）
+### 2026-12-27 瀏覽器固定設定檔（merge 07311a7、task 600bf16）
 
 - 做了什麼：新增 `tools/browser_profile.py`，`tools/check_site.py` 改走固定設定檔；新增守門測試 `test/browser_profile.test.js`（先紅後綠）。
 - 尚未做：未實際開瀏覽器跑 `tools/check_site.py`。
