@@ -11,7 +11,7 @@
 一律走 `tools/browser_profile.py`，不直接呼叫 Playwright 的 `launch`。Windows 上 Chromium 每次用全新設定檔啟動會記一筆登入失敗（事件 4625），10 分鐘內 10 筆會鎖住帳號。
 
 - 設定檔固定在 `~/.claude/ceo/chromium-profile/course-autoplay-site-<腳本名>`。
-- 啟動前查最近 10 分鐘的 4625 筆數，超過 3 筆就不啟動；讀不到安全性記錄時印警告後照常啟動。
+- 啟動前查最近 10 分鐘的 4625 筆數，超過 3 筆就不啟動；讀不到安全性記錄時，第一次使用的設定檔（資料夾不存在或空的）不啟動，用過的印警告後照常啟動。
 - 守門測試：`node test/browser_profile.test.js`。
 
 ## 更新歷史

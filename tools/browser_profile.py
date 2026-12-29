@@ -27,13 +27,18 @@ def recent_logon_failures():
 
 def launch_fixed_context(playwright, name, **kw):
     """回傳固定設定檔的 BrowserContext；name 是腳本名，決定設定檔資料夾。"""
+    profile = PROFILE_ROOT / f"course-autoplay-site-{name}"
     count = recent_logon_failures()
     if count is None:
+        # 全新設定檔啟動會記一筆 4625；看不到次數時只放行用過的設定檔
+        if not (profile.is_dir() and any(profile.iterdir())):
+            raise RuntimeError(f"不啟動瀏覽器：讀不到 Windows 登入失敗紀錄（事件 4625），而且這是第一次使用設定檔 {profile}。"
+                               "全新設定檔啟動會在 Windows 記一筆登入失敗，可能鎖住帳號。"
+                               "請用系統管理員視窗先跑一次，或等能讀到紀錄再跑。")
         print("WARN 讀不到 Windows 安全性記錄，略過 4625 次數檢查")
     elif count > LIMIT:
         raise RuntimeError(f"不啟動瀏覽器：最近 10 分鐘有 {count} 筆 Windows 登入失敗（事件 4625，上限 {LIMIT} 筆），"
                            "再增加可能鎖住帳號。請等 10 分鐘後再跑。")
-    profile = PROFILE_ROOT / f"course-autoplay-site-{name}"
     profile.mkdir(parents=True, exist_ok=True)
     return playwright.chromium.launch_persistent_context(str(profile), **kw)
 
