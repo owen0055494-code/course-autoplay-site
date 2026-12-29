@@ -67,6 +67,18 @@ li + li { margin-top: 0.25rem; }
 .nav a { display: inline-flex; align-items: center; min-height: var(--target); font-size: 0.875rem; color: var(--muted); text-decoration: none; }
 .nav a:hover { color: var(--accent-strong); text-decoration: underline; }
 @media (max-width: 767px) { .nav { flex: 1 1 100%; } }
+.menu-btn { display: none; }
+/* 窄螢幕漢堡選單。八個選項排一列約需 525px（含內距與捲軸），不夠寬就改用選單。
+   沒有 JavaScript 時按鈕不出現，選單換行展開。 */
+@media (max-width: 539px) {
+  .nav ul { flex-wrap: wrap; overflow: visible; }
+  .menu-btn:not([hidden]) { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-width: var(--target); min-height: var(--target);
+    padding: 0 0.875rem; border: 1px solid var(--line); border-radius: 999px; background: var(--card); color: var(--fg); font: inherit; font-size: 0.875rem; cursor: pointer; }
+  .menu-btn svg { width: 1.25rem; height: 1.25rem; flex: none; }
+  .site-header.menu-ready:not(.menu-open) .nav { display: none; }
+  .site-header.menu-ready .nav ul { flex-direction: column; }
+  .site-header.menu-ready .nav a { display: flex; }
+}
 
 /* 章節：一格一格的 bento */
 main section { padding-block: 2.5rem; scroll-margin-top: 1rem; }

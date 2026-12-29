@@ -77,11 +77,30 @@
     return { bar: bar, all: all, need: need, show: show };
   }
 
-  var api = { KEY: KEY, DAYS: DAYS, readConsent: readConsent, writeConsent: writeConsent, allowsNonEssential: allowsNonEssential, init: init };
+  // 頂端章節選單的窄螢幕開關（放在本檔是因為本站只載入這一支腳本）。外觀與斷點在 style.css。
+  function initMenu(doc) {
+    var header = doc.querySelector('.site-header');
+    var btn = doc.querySelector('.menu-btn');
+    var nav = doc.querySelector('#site-nav');
+    if (!header || !btn || !nav) return;
+    function set(open) {
+      header.classList.toggle('menu-open', open);
+      btn.setAttribute('aria-expanded', String(open));
+    }
+    btn.addEventListener('click', function () { set(!header.classList.contains('menu-open')); });
+    nav.addEventListener('click', function (e) { if (e.target.closest('a')) set(false); });
+    doc.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && header.classList.contains('menu-open')) { set(false); btn.focus(); }
+    });
+    header.classList.add('menu-ready');
+    btn.hidden = false;
+  }
+
+  var api = { initMenu: initMenu, KEY: KEY, DAYS: DAYS, readConsent: readConsent, writeConsent: writeConsent, allowsNonEssential: allowsNonEssential, init: init };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   if (typeof document !== 'undefined') {
     root.LinConsent = api;
-    var start = function () { init(document, safeStorage()); };
+    var start = function () { initMenu(document); init(document, safeStorage()); };
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
   }
 })(typeof globalThis !== 'undefined' ? globalThis : this);
