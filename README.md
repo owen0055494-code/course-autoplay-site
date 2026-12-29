@@ -2,7 +2,7 @@
 
 「課程自動下一頁」Chrome 擴充功能的介紹與購買說明頁（純靜態，GitHub Pages）。網址：https://autoplay.linowen.com/
 
-- 只有 HTML、CSS、一個 SVG 圖示；沒有 JavaScript、沒有追蹤、沒有外部資源。CSP 寫在 `<meta>`（GitHub Pages 不能設回應標頭）。
+- HTML、CSS、一個 SVG 圖示，加一支本站的 `consent.js`（Cookie 同意與手機寬度的漢堡選單）；沒有追蹤、沒有外部資源。CSP 寫在 `<meta>`（GitHub Pages 不能設回應標頭）。
 - 擴充功能本身的原始碼在另一個私人 repo，這裡只放公開頁面。
 - 內容取自擴充功能 README 的事實；改功能說明時兩邊一起改。
 
@@ -15,6 +15,10 @@
 - 守門測試：`node test/browser_profile.test.js`。
 
 ## 更新歷史
+
+### 2026-12-29 手機寬度改漢堡選單（merge 6b18909、task afa27f3）
+- 做了什麼：寬度 539px 以下首頁導覽改成「選單」按鈕，點開直排 8 項、Esc 關閉；540px 以上維持一列。選單程式放在既有的 consent.js（每頁只能有一支腳本）；新增 test/nav_menu.test.js；README 開頭「沒有 JavaScript」改正。瀏覽器量過 360／539／540 寬。
+- 尚未做：真手機實測；其他頁沒有導覽列所以沒加。退回：`git revert 6b18909`
 
 ### 2026-12-29 讀不到登入紀錄時只擋第一次用的設定檔（merge 55ed349、task 55ed349）
 - 做了什麼：讀不到 Windows 登入失敗紀錄時，只擋第一次用的瀏覽器設定檔（防 G-040 帳號鎖定）；整合檢查通過。
