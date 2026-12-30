@@ -1,2 +1,20 @@
 tmp_shots/
 __pycache__/
+
+# G119 金鑰檔不進版控（2026-12-31）
+.env
+.env.*
+!.env.example
+!.env.*.example
+.dev.vars
+!.dev.vars.example
+credentials*.json
+token*.json
+client_secret*.json
+service-account*.json
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+id_ed25519*
